@@ -5,6 +5,15 @@ Most of them aren't fraud - they're cases where a company simply didn't track, u
 
 Note: These examples show the kind of risk RegWatch is built to address. They're not claims that RegWatch would have stopped any specific penalty below - the real causes (escrow monitoring gaps, internal audit failures, etc.) are usually bigger than just "didn't read the circular."
 
+Categories Covered
+UPI / Digital Payments
+Banks
+NBFCs / Lending / Credit Bureaus
+Insurance (IRDAI)
+Securities / Stock Broking (SEBI)
+Telecom (TRAI)
+E-Commerce / Data Privacy (DPDP Act, CCI)
+
 
 UPI / Digital Payments (PPI Issuers)
 
@@ -82,4 +91,18 @@ Meta/WhatsApp - $25.4 million (2021 policy, penalty upheld in India) India's Com
 Digital Personal Data Protection Act, 2023 (DPDP Act) - a risk that hasn't fully landed yet This is now enforceable through the Data Protection Board of India (DPBI), which became fully operational once the DPDP Rules 2025 came into effect. Penalties go up to Rs 250 crore per contravention, and the law applies broadly - e-commerce platforms, banks, fintech startups, hospitals, and SaaS companies are all in scope. One example legal analysts use: an e-commerce platform processing customer location data for 3 months without valid consent, affecting 250,000 customers, caught during a regulatory audit rather than self-reported. That single violation type carries a base penalty range of Rs 50-100 crore. Sources: https://vistainfosec.com/blog/dpdp-act-non-compliance-penalties/ https://www.dpdpa.com/blogs/dpdpa_penalties_explained_50_crore_250_crore_fines.html
 
 Why this one's included: unlike the other cases above, which are all penalties that have already happened, the DPDP Act is a compliance wave that hasn't fully hit yet - enforcement ramps up as deadlines land through 2026-2027. It's a live example of exactly the situation RegWatch is built for: a major new regulation has been published, and every company it applies to now needs to figure out which of its internal policies are affected, ideally before enforcement starts rather than after the first fine.
+
+
+The Pattern Across All Categories
+
+Looking across banking, UPI/payments, NBFCs, insurance, securities, telecom, and e-commerce/data privacy, a few themes keep showing up:
+
+1. Missed reporting deadlines - escrow shortfalls, credit exposure data, cyber incident reporting, CAF verification within 72 hours.
+2. Not updating internal limits or processes after a regulatory change - balance caps, loan pricing, foreclosure charges, service quality benchmarks.
+3 .Repeat offenses - the same company fined more than once for the same category of rule. PhonePe three times since 2019, Fino in both 2018 and 2025, and telecom QoS penalties showing up almost every fiscal year across nearly every major operator.
+4. Multiple failures found in one inspection - Paytm Payments Bank got flagged for KYC, balance limits, cyber security, and UPI security issues all at the same time.
+5. A company's own compliance reporting not matching reality - MTNL reported 100% compliance while its own published coverage-map links were broken, which became a separate violation on its own.
+6. New regulations creating risk before enforcement even begins - the DPDP Act's Rs 250-crore penalty ceiling isn't fully enforced yet, but every company handling personal data in India needs to map out which of its policies are affected now, not after the deadlines pass.
+
+RegWatch's core job - automatically checking new regulatory circulars against a company's existing internal policies, flagging how severe the impact is, and keeping an auditable record of every review - is aimed directly at this gap. Not fraud, just the everyday operational lag between a regulator publishing a rule and a company actually noticing and acting on it in time.
 
