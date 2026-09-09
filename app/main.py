@@ -5,6 +5,10 @@ from app.api.routes import router as regwatch_router
 from app.api.auth_routes import router as auth_router
 from app.models.user import User, Role
 from app.auth import hash_password
+from app.vectorstore.bm25_store import rebuild_bm25_from_db
+import logging
+
+logger = logging.getLogger("regwatch.startup")
 
 app = FastAPI(
     title="RegWatch",
@@ -25,6 +29,7 @@ app.include_router(regwatch_router)
 def on_startup():
     init_db()
     seed_admin_if_empty()
+    reload_bm25_index()
 
 
 def seed_admin_if_empty():
@@ -38,6 +43,22 @@ def seed_admin_if_empty():
             )
             db.add(admin)
             db.commit()
+    finally:
+        db.close()
+
+
+def reload_bm25_index():
+    """
+    BM25Store keeps its index in memory only - no disk persistence, unlike
+    FAISS. Without this, every restart silently loses keyword search until
+    someone re-uploads every circular. Runs on every startup, not just the
+    first one, since a fresh process always starts with an empty BM25Store
+    regardless of how much data already exists in the database.
+    """
+    db = SessionLocal()
+    try:
+        count = rebuild_bm25_from_db(db)
+        logger.info(f"BM25 index rebuilt from database: {count} chunks loaded")
     finally:
         db.close()
 
